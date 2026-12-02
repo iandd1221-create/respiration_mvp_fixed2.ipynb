@@ -118,7 +118,9 @@ df.columns = df.columns.str.strip()
 cols = ["Time [s]","RESP","PLETH","II"]
 if not set(cols).issubset(df.columns):
     st.error("Time [s], RESP, PLETH, II 열이 필요합니다."); st.stop()
-data = df[cols].apply(pd.to_numeric,errors="coerce").dropna().sort_values(cols[0])
+data = df[cols].apply(pd.to_numeric,errors="coerce").dropna()
+data = data.groupby(cols[0], as_index=False).mean()
+data = data.sort_values(cols[0]).reset_index(drop=True)
 if data.empty:
     st.error("유효한 데이터가 없습니다."); st.stop()
 data[cols[0]] -= data[cols[0]].iloc[0]

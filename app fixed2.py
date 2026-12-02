@@ -124,7 +124,6 @@ data = data.sort_values(cols[0]).reset_index(drop=True)
 if data.empty:
     st.error("유효한 데이터가 없습니다."); st.stop()
 data[cols[0]] -= data[cols[0]].iloc[0]
-if sim:
     data = data[data[cols[0]]<60]
 if len(data)<2 or np.any(np.diff(data[cols[0]])<=0):
     st.error("중복 없는 시간순 데이터가 필요합니다."); st.stop()
@@ -166,6 +165,7 @@ pad=max((ymax-ymin)*0.03,1e-8)
 fig.update_yaxes(range=[ymin-pad,ymax+pad])
 fig.update_layout(title="Respiratory Signal Recovery",template="plotly_dark",paper_bgcolor="#0F172A",plot_bgcolor="#0F172A",height=250*n,showlegend=False)
 fig.update_xaxes(title_text="Time (s)",row=n,col=1)
+fig.update_xaxes(range=[0, 60])
 st.plotly_chart(fig,use_container_width=True)
 out=pd.DataFrame({"Time":time,"Original":original,"BaselineCorrected":corrected_baseline,"Corrected":corrected_signal,"Artifact":correction_mask})
 if sim:

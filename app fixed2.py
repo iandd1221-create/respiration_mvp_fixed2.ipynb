@@ -124,7 +124,7 @@ data = data.sort_values(cols[0]).reset_index(drop=True)
 if data.empty:
     st.error("유효한 데이터가 없습니다."); st.stop()
 data[cols[0]] -= data[cols[0]].iloc[0]
-    data = data[data[cols[0]]<60]
+data = data[data[cols[0]]<60]
 if len(data)<2 or np.any(np.diff(data[cols[0]])<=0):
     st.error("중복 없는 시간순 데이터가 필요합니다."); st.stop()
 if sim:
